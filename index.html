@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>Calcolatore affitti brevi</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Struttura 1</p>
+        <h1>Calcolatore affitti brevi</h1>
+      </div>
+      <button id="installHelpBtn" class="ghost">iPad</button>
+    </header>
+
+    <section class="card">
+      <h2>Nuova prenotazione</h2>
+
+      <div class="grid">
+        <label>
+          Struttura
+          <input id="struttura" type="text" value="Struttura 1" autocomplete="off" />
+        </label>
+
+        <label>
+          Piattaforma
+          <select id="piattaforma">
+            <option value="AirBNB">AirBNB</option>
+            <option value="Booking">Booking</option>
+          </select>
+        </label>
+
+        <label class="wide">
+          Rif. / Ospite
+          <input id="rif" type="text" placeholder="Es. Mario Rossi" autocomplete="off" />
+        </label>
+
+        <label>
+          Check-in
+          <input id="checkin" type="date" />
+        </label>
+
+        <label>
+          Check-out
+          <input id="checkout" type="date" />
+        </label>
+
+        <label>
+          Numero ospiti
+          <select id="ospiti">
+            <option value="1">1 ospite</option>
+            <option value="2" selected>2 ospiti</option>
+            <option value="3">3 ospiti</option>
+            <option value="4">4 ospiti</option>
+          </select>
+        </label>
+
+        <label>
+          Tariffa a notte
+          <input id="tariffa" type="text" readonly />
+        </label>
+
+        <label>
+          Numero notti
+          <input id="notti" type="text" readonly />
+        </label>
+      </div>
+
+      <div id="errorBox" class="error hidden"></div>
+
+      <section class="preview">
+        <div>
+          <span>Netto a pagare ospite</span>
+          <strong id="guestTotal">€ 0,00</strong>
+        </div>
+        <div>
+          <span>Commissioni</span>
+          <strong id="commissioni">€ 0,00</strong>
+        </div>
+        <div>
+          <span>IVA sul servizio</span>
+          <strong id="iva">€ 0,00</strong>
+        </div>
+        <div>
+          <span>Cedolare secca</span>
+          <strong id="cedolare">€ 0,00</strong>
+        </div>
+        <div>
+          <span>Imposta soggiorno</span>
+          <strong id="soggiorno">€ 0,00</strong>
+        </div>
+        <div class="highlight">
+          <span>Guadagno netto</span>
+          <strong id="netto">€ 0,00</strong>
+        </div>
+      </section>
+
+      <p id="taxNote" class="note"></p>
+
+      <div class="actions">
+        <button id="addBtn">Aggiungi al riepilogo</button>
+        <button id="resetBtn" class="secondary">Pulisci campi</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sectionHeader">
+        <h2>Riepilogo</h2>
+        <div class="actions small">
+          <button id="exportBtn" class="secondary">Esporta CSV</button>
+          <button id="clearAllBtn" class="danger">Svuota</button>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table id="summaryTable">
+          <thead>
+            <tr>
+              <th>Rif.</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Notti</th>
+              <th>Ospiti</th>
+              <th>Tariffa</th>
+              <th>Ospite</th>
+              <th>Piattaforma</th>
+              <th>Netto a pagare</th>
+              <th>Commissioni</th>
+              <th>IVA</th>
+              <th>Cedolare</th>
+              <th>Imp. soggiorno</th>
+              <th>Guadagno netto</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="8">TOTALE</th>
+              <th id="totOspite">€ 0,00</th>
+              <th id="totComm">€ 0,00</th>
+              <th id="totIva">€ 0,00</th>
+              <th id="totCedolare">€ 0,00</th>
+              <th id="totSoggiorno">€ 0,00</th>
+              <th id="totNetto">€ 0,00</th>
+              <th></th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <dialog id="installDialog">
+      <h3>Usarla su iPad come app</h3>
+      <p>Apri questa pagina con Safari, poi tocca <strong>Condividi</strong> e scegli <strong>Aggiungi alla schermata Home</strong>.</p>
+      <button id="closeInstallDialog">Ok</button>
+    </dialog>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
